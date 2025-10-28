@@ -2,9 +2,11 @@ import pickle
 from flask import Flask, request, jsonify, render_template, url_for
 import numpy as np
 import pandas as pd
+import os   # ✅ added
 
 app = Flask(__name__)
 print("Starting app...")
+
 # Load the trained model
 model = pickle.load(open('svmd.pkl', 'rb'))
 scaler = pickle.load(open('scaler.pkl', 'rb'))
@@ -45,6 +47,9 @@ def predict():
     final_input = scaler.transform(np.array(data).reshape(1, -1))
     output = model.predict(final_input)
     return render_template('index.html', prediction_text=f'Predicted Class: {output[0]}')
-if __name__ == "__main__":  
-    print("Running Flask server on http://127.0.0.1:5000")
-    app.run(debug=True)
+
+if __name__ == "__main__":
+    # ✅ Modified section for Render compatibility
+    port = int(os.environ.get("PORT", 5000))
+    print(f"Running Flask server on http://0.0.0.0:{port}")
+    app.run(host='0.0.0.0', port=port)
