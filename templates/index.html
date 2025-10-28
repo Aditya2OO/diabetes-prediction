@@ -1,3 +1,24 @@
-<h1>
-    Hello, World!
-</h1>
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Diabetes Prediction</title>
+</head>
+<body>
+  <h1>Diabetes Prediction</h1>
+  <form action="/predict" method="post">
+    <label>Pregnancies: <input type="number" name="pregnancies" step="1" value="0" required></label><br>
+    <label>Glucose: <input type="number" name="glucose" step="any" value="0" required></label><br>
+    <label>BloodPressure: <input type="number" name="bloodpressure" step="any" value="0" required></label><br>
+    <label>SkinThickness: <input type="number" name="skinthickness" step="any" value="0" required></label><br>
+    <label>Insulin: <input type="number" name="insulin" step="any" value="0" required></label><br>
+    <label>BMI: <input type="number" name="bmi" step="any" value="0" required></label><br>
+    <label>DiabetesPedigreeFunction (dpf): <input type="number" name="dpf" step="any" value="0" required></label><br>
+    <label>Age: <input type="number" name="age" step="1" value="0" required></label><br>
+    <button type="submit">Predict</button>
+  </form>
+  {% if prediction_text %}
+    <h2>{{ prediction_text }}</h2>
+  {% endif %}
+</body>
+</html>

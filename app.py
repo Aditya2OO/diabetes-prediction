@@ -39,7 +39,12 @@ def predict_api():
         print("Error in predict_api:", str(e))
         return jsonify({'error': str(e)}), 500
 
-
+@app.route('/predict', methods=['POST'])
+def predict():
+    data = [float(x) for x in request.form.values()]
+    final_input = scaler.transform(np.array(data).reshape(1, -1))
+    output = model.predict(final_input)
+    return render_template('index.html', prediction_text=f'Predicted Class: {output[0]}')
 if __name__ == "__main__":  
     print("Running Flask server on http://127.0.0.1:5000")
     app.run(debug=True)
